@@ -31,7 +31,7 @@ vignettes/usage.Rmd: usage.template README.Rmd
 	sed -n '/\#\# Introduction/,$$p' README.Rmd >> vignettes/usage.Rmd
 
 doc: vignettes/usage.Rmd
-	R -e 'devtools::build_vignettes()'
+	R -e 'pkgdown::build_articles()'
 	touch doc
 
 README.md: README.Rmd R/*.R
