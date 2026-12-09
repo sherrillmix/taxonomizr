@@ -622,6 +622,15 @@ whatever naming scheme is in use at that time.
 
 ## Changelog
 
+### v0.11.3
+
+- Fix minor notes and errors from upstream changes in testing
+
+### v0.11.2
+
+- Add documentation on default for `version` argument of
+  [`prepareDatabase()`](https://github.com/sherrillmix/taxonomizr/reference/prepareDatabase.md)
+
 ### v0.11.1
 
 - Change superkingdom to domain in default taxonomic levels to match

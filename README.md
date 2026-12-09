@@ -670,6 +670,12 @@ If I understand things correctly, then the actual taxonomy ID will not change so
 
 ## Changelog
 
+### v0.11.3
+  * Fix minor notes and errors from upstream changes in testing
+
+### v0.11.2
+  * Add documentation on default for `version` argument of `prepareDatabase()`
+
 ### v0.11.1
   * Change superkingdom to domain in default taxonomic levels to match [NCBI changes](https://ncbiinsights.ncbi.nlm.nih.gov/2024/06/04/changes-ncbi-taxonomy-classifications/)
 
