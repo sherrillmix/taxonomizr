@@ -13,7 +13,10 @@ localInstall:
 	R -e 'devtools::install()'
 
 cranCheck:
-	R -e 'rhub::check_for_cran()'
+	#usethis::create_github_token(scopes = c("repo", "workflow"))
+	#gitcreds::gitcreds_set()
+	#git add .github/workflows/rhub.yaml
+	R -e 'rhub::rhub_check(platforms = c("linux", "macos", "windows"))'
 
 docs: man README.md DESCRIPTION
 	R -e 'chooseCRANmirror(ind=1);pkgdown::build_site()'
