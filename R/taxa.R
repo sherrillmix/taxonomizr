@@ -1317,13 +1317,13 @@ normalizeTaxa<-function(rawTaxa,cladeRegex='^clade$|^clade\\.[0-9]+$|^$|no rank'
     upDowns[is.na(upDowns$up),'up']<-rootFill
     sortLevels<-c(sortLevels,rootFill)
   }
-  if(is.null(upDowns))inserts<-structure(rep(0,length(sortLevels)),.Names=sortLevels)
+  if(is.null(upDowns))inserts<-structure(rep(0,length(sortLevels)),names=sortLevels)
   else inserts<-tapply(upDowns$id,upDowns$up,function(xx)max(table(xx)))[sortLevels]
   inserts[is.na(inserts)]<-0
   names(inserts)<-sortLevels
   outLevels<-rev(make.unique(rev(rep(names(inserts),inserts+1))))
   out<-do.call(rbind,lapply(rawTaxa,function(xx){
-    xx<-c(xx,structure(NA,.Names=rootFill))
+    xx<-c(xx,structure(NA,names=rootFill))
     names(xx)<-rev(make.unique(rev(names(xx))[cummax(ifelse(names(rev(xx)) %in% sortLevels,1:length(xx),0))]))
     xx[outLevels]
   }))

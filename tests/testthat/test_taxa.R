@@ -289,7 +289,7 @@ test_that("Test getTaxonomy and getRawTaxonomy and getDescendants",{
   expect_equal(getRawTaxonomy(c(9606,9605,9605,9606),tmp),desiredRaw[c(1:2,2:1)])
   expect_equal(getRawTaxonomy(c(),tmp),NULL)
   expect_equal(getRawTaxonomy(c(1),tmp),list('1'=NULL))
-  expect_equal(getRawTaxonomy(c(1,0),tmp),list('1'=NULL,'0'=structure(as.character(NA),.Names=NA)))
+  expect_equal(getRawTaxonomy(c(1,0),tmp),list('1'=NULL,'0'=structure(as.character(NA),names=NA)))
   expect_equal(getRawTaxonomy(c(NA),tmp),list('NA'=NULL))
   expect_equal(getRawTaxonomy(c(NA,NA),tmp),list('NA'=NULL,'NA'=NULL))
   expect_equal(getRawTaxonomy(c(NA,9606),tmp),c(list('  NA'=NULL),desiredRaw[1]))
