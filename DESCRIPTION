@@ -10,8 +10,8 @@ Authors@R: c(person("Scott", "Sherrill-Mix", role = c("aut", "cre"),
 BugReports: https://github.com/sherrillmix/taxonomizr/issues
 Description: Functions for assigning taxonomy to NCBI accession numbers and taxon IDs based on NCBI's accession2taxid and taxdump files. This package allows the user to download NCBI data dumps and create a local database for fast and local taxonomic assignment.
 URL: https://github.com/sherrillmix/taxonomizr/
-Version: 0.11.2
-Date: 2025-07-23
+Version: 0.11.3
+Date: 2026-12-09
 Suggests:
     testthat,
     knitr,
@@ -25,4 +25,3 @@ Imports:
     curl (>= 5.0.0)
 Encoding: UTF-8
 VignetteBuilder: knitr
-RoxygenNote: 7.3.2

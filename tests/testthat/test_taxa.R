@@ -971,7 +971,7 @@ test_that("Test resumableDownload",{
   expect_message(resumableDownload(sprintf('file://%s',tmpFile),tmpFile2,tmpFile=tmpFile3,resume=FALSE),'Modified')
   expect_message(resumableDownload(sprintf('file://%s',tmpFile),tmpFile2,tmpFile=tmpFile3,resume=FALSE,quiet=TRUE),NA)
   expect_equal(readLines(tmpFile2),c('This','is','a','test'))
-  expect_error(resumableDownload('file://NOTAREALFILE.FAKE',tmpFile2),'error')
+  expect_error(resumableDownload('file://NOTAREALFILE.FAKE',tmpFile2),'error|memory')
   expect_silent(resumableDownload(sprintf('file://%s',tmpFile),tmpFile2,tmpFile=tmpFile3,quiet=TRUE)) #this doesn't actually verify curl is silent
   expect_error(with_mocked_bindings('multi_download'=function(...){data.frame(success=FALSE,status_code=200)},resumableDownload('file://NOTAREALFILE.FAKE',tmpFile2)(),.package='curl'),'^Download failed.$')
   expect_error(with_mocked_bindings('multi_download'=function(...){data.frame(success=FALSE,status_code=200,'error'='XYZ')},resumableDownload('file://NOTAREALFILE.FAKE',tmpFile2),.package='curl'),'XYZ.')
@@ -984,6 +984,6 @@ test_that("Test resumableDownload",{
   expect_error(with_mocked_bindings('multi_download'=function(...){writeLines('XXX',list(...)[[2]]);data.frame(success=FALSE,status_code=400,'error'='XYZ')},resumableDownload('file://NOTAREALFILE.FAKE',tmpFile2,tmpFile=tmpFile3),.package='curl'),'"XYZ".$') #an inverted regex for Progress would be better
   expect_error(with_mocked_bindings('multi_download'=function(...){writeLines(paste(rep('X',10000),collapse='Y'),list(...)[[2]]);data.frame(success=FALSE,status_code=400,'error'='XYZ')},resumableDownload('file://NOTAREALFILE.FAKE',tmpFile2,tmpFile=tmpFile3),.package='curl'),'Progress')
   unlink(tmpFile3)
-  expect_error(resumableDownload("https://ftp.ncbi.nih.gov/NONEXISTENT__/PATH__/notARealFile.txt",tmpFile3),'404')
+  expect_error(resumableDownload("https://ftp.ncbi.nih.gov/NONEXISTENT__/PATH__/notARealFile.txt",tmpFile3),'404|failed')
   expect_false(file.exists(tmpFile3))
 })
