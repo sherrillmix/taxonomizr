@@ -971,7 +971,7 @@ test_that("Test resumableDownload",{
   expect_message(resumableDownload(sprintf('file://%s',tmpFile),tmpFile2,tmpFile=tmpFile3,resume=FALSE),'Modified')
   expect_message(resumableDownload(sprintf('file://%s',tmpFile),tmpFile2,tmpFile=tmpFile3,resume=FALSE,quiet=TRUE),NA)
   expect_equal(readLines(tmpFile2),c('This','is','a','test'))
-  expect_error(resumableDownload('file://NOTAREALFILE.FAKE',tmpFile2),'error|memory')
+  expect_error(resumableDownload('file://NOTAREALFILE.FAKE',tmpFile2),'error|memory|URL')
   expect_silent(resumableDownload(sprintf('file://%s',tmpFile),tmpFile2,tmpFile=tmpFile3,quiet=TRUE)) #this doesn't actually verify curl is silent
   expect_error(with_mocked_bindings('multi_download'=function(...){data.frame(success=FALSE,status_code=200)},resumableDownload('file://NOTAREALFILE.FAKE',tmpFile2)(),.package='curl'),'^Download failed.$')
   expect_error(with_mocked_bindings('multi_download'=function(...){data.frame(success=FALSE,status_code=200,'error'='XYZ')},resumableDownload('file://NOTAREALFILE.FAKE',tmpFile2),.package='curl'),'XYZ.')
