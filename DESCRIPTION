@@ -25,3 +25,4 @@ Imports:
     curl (>= 5.0.0)
 Encoding: UTF-8
 VignetteBuilder: knitr
+Config/roxygen2/version: 8.1.2

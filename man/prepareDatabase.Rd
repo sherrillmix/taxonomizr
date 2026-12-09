@@ -22,7 +22,7 @@ prepareDatabase(
 \item{vocal}{if TRUE output messages describing progress}
 
 \item{...}{
-  Arguments passed on to \code{\link[=getNamesAndNodes]{getNamesAndNodes}}, \code{\link[=getAccession2taxid]{getAccession2taxid}}, \code{\link[=read.accession2taxid]{read.accession2taxid}}
+  Arguments passed on to \code{\link{getNamesAndNodes}}, \code{\link{getAccession2taxid}}, \code{\link{read.accession2taxid}}
   \describe{
     \item{\code{url}}{the url where taxdump.tar.gz is located}
     \item{\code{fileNames}}{the filenames desired from the tar.gz file}

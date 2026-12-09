@@ -41,5 +41,10 @@ More specialized functions are:
 \author{
 \strong{Maintainer}: Scott Sherrill-Mix \email{ssm@msu.edu}
 
+Authors:
+\itemize{
+  \item Scott Sherrill-Mix \email{ssm@msu.edu}
+}
+
 }
 \keyword{internal}
