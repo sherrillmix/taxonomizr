@@ -1,6 +1,6 @@
 ^.git$
 ^makefile$
-^.travis.yml$
+^\.travis.yml$
 ^README.Rmd$
 ^README.html$
 ^docs/
@@ -11,4 +11,4 @@
 ^Meta$
 ^tests/testthat/testthat-problems.rds$
 ^_pkgdown.yml$
-^.github$
+^\.github$
