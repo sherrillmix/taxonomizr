@@ -670,6 +670,9 @@ If I understand things correctly, then the actual taxonomy ID will not change so
 
 ## Changelog
 
+### v0.12.1
+  * Fix file reading bug on arm64 systems (thanks Jeroen Ooms)
+
 ### v0.11.3
   * Fix minor notes and errors from upstream changes in testing
 
