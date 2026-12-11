@@ -13,7 +13,7 @@ void taxaTrim(char **files,int *desiredCols, int *nCol){
   unsigned int nTabs=0;
   unsigned int line=1;
   unsigned int pos=0;
-  char byte;
+  int byte;
   FILE *out;
   FILE *in;
   in=fopen(files[0],"r");
